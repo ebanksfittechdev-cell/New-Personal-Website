@@ -2,7 +2,9 @@
 
 My personal site: who I am, what I've built, and how to reach me. I'm a developer building agentic software for grocery retail, after four years working in grocery stores.
 
-![Hero section of the site](docs/preview.png)
+**Live site: [ethan-adragna.vercel.app](https://ethan-adragna.vercel.app)**
+
+[![Hero section of the site](docs/preview.png)](https://ethan-adragna.vercel.app)
 
 **Stack:** React 19 · Vite · Motion · Three.js (React Three Fiber + drei) · Lenis · CSS Modules
 
