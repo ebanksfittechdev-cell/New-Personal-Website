@@ -1,8 +1,9 @@
 // Projects shown in the bento grid. `size`: 'large' | 'wide' | 'tall' | 'small'
-// `tags` lists skill ids from skills.js. Replace the images with real screenshots in images/projects/.
-import invoice from './images/projects/invoice.svg'
-import invoiceRebuild from './images/projects/invoice-rebuild.svg'
-import pos from './images/projects/pos.svg'
+// `tags` lists skill ids from skills.js. Screenshots live in images/projects/;
+// optional `imageFocus` is a CSS object-position that picks which part of the image the card shows.
+import invoice from './images/projects/invoice.webp'
+import invoiceRebuild from './images/projects/invoice-rebuild.webp'
+import pos from './images/projects/pos.webp'
 import loan from './images/projects/loan.svg'
 import realEstate from './images/projects/real-estate.svg'
 import yallah from './images/projects/yallah.svg'
@@ -30,6 +31,7 @@ export const projects = [
     year: '2026',
     size: 'tall',
     image: pos,
+    imageFocus: 'center',
     description:
       'A point-of-sale and inventory system with role-based access, a revenue dashboard, shipment orders, SKU lifecycle and a full audit log. Rate limiting and soft deletes protect the data.',
     metric: 'Deployed on Render',

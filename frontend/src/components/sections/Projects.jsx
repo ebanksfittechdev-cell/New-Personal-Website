@@ -20,7 +20,13 @@ export default function Projects({ heading, projects }) {
             <GlowCard tilt className={styles.card}>
               <article className={styles.article}>
                 <div className={styles.media}>
-                  <img src={p.image} alt={`${p.title} screenshot`} loading="lazy" className={styles.image} />
+                  <img
+                    src={p.image}
+                    alt={`${p.title} screenshot`}
+                    loading="lazy"
+                    className={styles.image}
+                    style={p.imageFocus ? { objectPosition: p.imageFocus } : undefined}
+                  />
                   <span className={styles.metric}>{p.metric}</span>
                 </div>
 
