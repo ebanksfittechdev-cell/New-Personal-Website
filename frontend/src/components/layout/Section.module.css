@@ -1,0 +1,5 @@
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+  scroll-margin-top: 72px;
+}

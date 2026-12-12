@@ -1,0 +1,43 @@
+.stat {
+  padding: 22px 22px 20px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.value {
+  display: flex;
+  align-items: baseline;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.num {
+  --num: 0;
+  counter-reset: n var(--num);
+  transition: --num 2s var(--ease-out);
+}
+
+.num::after {
+  content: counter(n);
+}
+
+.stat[data-active] .num {
+  --num: var(--target);
+}
+
+.suffix {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.label {
+  margin-top: 10px;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}

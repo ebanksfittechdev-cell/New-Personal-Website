@@ -1,0 +1,51 @@
+.footer {
+  border-top: 1px solid var(--border);
+  padding-block: 28px;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.copy,
+.note {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.note {
+  color: var(--text-faint);
+}
+
+.socials {
+  display: flex;
+  gap: 4px;
+}
+
+.social {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  opacity: 0.6;
+  transition: opacity var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+}
+
+.social:hover {
+  opacity: 1;
+  background: var(--surface);
+}
+
+.social img {
+  width: 16px;
+  height: 16px;
+}
+
+[data-theme='light'] .social img {
+  filter: brightness(0.15);
+}

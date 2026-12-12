@@ -1,0 +1,85 @@
+.card {
+  --glow: var(--accent);
+  --mx: 50%;
+  --my: 50%;
+  --px: 0;
+  --py: 0;
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--surface-hover), var(--surface));
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  isolation: isolate;
+  transform-style: preserve-3d;
+  transition:
+    transform 600ms var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    box-shadow 600ms var(--ease-out);
+}
+
+[data-theme='light'] .card {
+  background: var(--bg-elevated);
+}
+
+/* spotlight border: a radial gradient masked to the 1px border ring */
+.border {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--glow) 85%, white 15%),
+    transparent 45%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  opacity: 0;
+  transition: opacity 500ms var(--ease-out);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* soft inner glow */
+.spot {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    600px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--glow) 12%, transparent),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 500ms var(--ease-out);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card:hover .border,
+.card:hover .spot {
+  opacity: 1;
+}
+
+.card:hover {
+  border-color: var(--border-strong);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.tilt:hover {
+  transform: perspective(1100px) rotateX(calc(var(--py) * -7deg)) rotateY(calc(var(--px) * 7deg)) translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (hover: none) {
+  .tilt:hover {
+    transform: none;
+  }
+}

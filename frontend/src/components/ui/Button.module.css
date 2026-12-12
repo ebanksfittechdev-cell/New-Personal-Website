@@ -1,0 +1,102 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.sm {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 0.8125rem;
+}
+
+.lg {
+  height: 52px;
+  padding: 0 26px;
+  font-size: var(--text-base);
+}
+
+.primary {
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: 0 0 0 1px var(--border-strong), 0 10px 30px -10px var(--accent);
+}
+
+/* sheen sweep on hover */
+.primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 900ms var(--ease-out);
+}
+
+[data-theme='light'] .primary::before {
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.25) 50%, transparent 70%);
+}
+
+.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px var(--border-strong), 0 14px 40px -10px var(--accent);
+}
+
+.primary:hover::before {
+  transform: translateX(120%);
+}
+
+.glass {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.ghost {
+  color: var(--text-muted);
+  padding: 0 12px;
+}
+
+.ghost:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.icon,
+.iconRight {
+  flex: none;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.button:hover .iconRight {
+  transform: translate(2px, -2px);
+}

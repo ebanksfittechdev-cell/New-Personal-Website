@@ -1,0 +1,130 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) 1.2fr;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+}
+
+.photoWrap {
+  position: sticky;
+  top: 110px;
+}
+
+.photo {
+  --px: 0;
+  --py: 0;
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  transform: perspective(1200px) rotateX(calc(var(--py) * -5deg)) rotateY(calc(var(--px) * 5deg));
+  transition: transform 800ms var(--ease-out);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08) translate(calc(var(--px) * -12px), calc(var(--py) * -12px));
+  transition: transform 800ms var(--ease-out);
+}
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.16), transparent 50%);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-inline: 4px;
+  font-size: var(--text-sm);
+}
+
+.captionName {
+  font-weight: 600;
+}
+
+.captionRole {
+  color: var(--text-muted);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+/* Notion-style property rows */
+.props {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.prop {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 16px;
+  padding: 12px 6px;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--text-sm);
+  border-radius: 6px;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.prop:hover {
+  background: var(--surface);
+}
+
+.prop dt {
+  color: var(--text-faint);
+}
+
+.prop dd {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.prose p:first-child {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .photoWrap {
+    position: relative;
+    top: 0;
+    max-width: 420px;
+  }
+  .prop {
+    grid-template-columns: 110px 1fr;
+  }
+}

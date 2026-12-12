@@ -1,0 +1,6 @@
+/* Global style entry point (imported by main.jsx) */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+@import 'lenis/dist/lenis.css';
+@import './styles/tokens.css';
+@import './styles/global.css';
