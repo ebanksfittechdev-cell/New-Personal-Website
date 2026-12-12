@@ -6,7 +6,7 @@ import invoiceRebuild from './images/projects/invoice-rebuild.webp'
 import pos from './images/projects/pos.webp'
 import loan from './images/projects/loan.svg'
 import realEstate from './images/projects/real-estate.svg'
-import yallah from './images/projects/yallah.svg'
+import yallah from './images/projects/yallah.webp'
 
 const github = (repo) => `https://github.com/ebanksfittechdev-cell/${repo}`
 
@@ -85,6 +85,7 @@ export const projects = [
     year: '2026',
     size: 'small',
     image: yallah,
+    imageFocus: 'center',
     description: 'An animated menu site whose owner updates items and prices from a Google Sheet. No backend needed.',
     metric: 'Live',
     tags: ['react', 'vite', 'javascript', 'css', 'vercel'],
